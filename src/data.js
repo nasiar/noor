@@ -1,4 +1,4 @@
-// All the words in the workbook live here, so they're easy to tweak.
+// Edit this for changing the words/code for website Noor
 
 export const RATING_BAR = 4.4;
 export const MAX_FINAL = 3;
