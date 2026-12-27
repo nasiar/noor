@@ -140,8 +140,8 @@ export const QUESTS = [
 export const ANCHORS = [
   { id: 'sunset', label: 'Best sunset spot', icon: '🌅' },
   { id: 'dish', label: 'Best', dish: true, defaultDish: 'Katsu chicken', icon: '🍱' },
-  { id: 'weekend', label: 'Best café for weekend reflection / diary', icon: '📓' },
-  { id: 'gloomy', label: 'Best spot for a bad-weather, gloomy day', icon: '🌧️' },
+  { id: 'weekend', label: 'Best café for weekend reflection', icon: '📓' },
+  { id: 'gloomy', label: 'Best spot for a gloomy day', icon: '🌧️' },
 ];
 
 export const WHAT_DO = [
@@ -151,12 +151,12 @@ export const WHAT_DO = [
 ];
 
 export const TRANSPORT = [
-  { id: 'transit', label: 'Public transportation', icon: '🚇', hint: 'Which line? Which card or app?' },
-  { id: 'cab', label: 'Cabs / rideshare', icon: '🚕', hint: 'Which app works best here?' },
-  { id: 'car', label: 'Car', icon: '🚗', hint: 'Where do you park?' },
+  { id: 'transit', label: 'Public transportation', icon: '🚇', hint: 'Which line? train or bus?' },
+  { id: 'cab', label: 'Cabs', icon: '🚕', hint: 'What are the cab apps?' },
+  { id: 'car', label: 'Car', icon: '🚗', hint: 'Take driving lessons first :P ' },
 ];
 
-export const ESSENTIAL_SUGGESTIONS = ['Pharmacy', 'Urgent care', 'Laundry', 'Hardware store', 'Post office', 'Doctor', 'Hair salon'];
+export const ESSENTIAL_SUGGESTIONS = ['Pharmacy', 'Post office', 'Doctor', 'Hair salon'];
 
 export const DECOR = [
   { id: 'lighting', label: 'Lighting', icon: '💡', hint: 'Warm bulbs, one lamp you love, candles.' },
