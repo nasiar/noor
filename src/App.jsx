@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import BlurText from './components/rb/BlurText';
 import ClickSpark from './components/rb/ClickSpark';
 import ShinyText from './components/rb/ShinyText';
@@ -8,6 +8,7 @@ import Versions, { SaveStatus } from './Versions';
 import { Anchors, Dressing, Home, Quests, Survival, WhatDo } from './Sections';
 import { CATEGORIES, SECTIONS } from './data';
 import { exportBackup, importBackup, useNoor } from './store';
+import { Section } from './ui';
 
 const go = (id) => {
   const el = document.getElementById(id);
@@ -22,6 +23,19 @@ const go = (id) => {
 export default function App() {
   const { state, edit, replaceAll } = useNoor();
   const file = useRef(null);
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  const makePdf = async () => {
+    setPdfBusy(true);
+    try {
+      const { downloadPdf } = await import('./pdf.jsx');
+      await downloadPdf(state);
+    } catch (err) {
+      alert(`Couldn\u2019t make the PDF: ${err.message}`);
+    } finally {
+      setPdfBusy(false);
+    }
+  };
 
   const restore = async (e) => {
     const f = e.target.files?.[0];
@@ -74,6 +88,23 @@ export default function App() {
           <Home />
           <div className="divider"><span>Go on a quest</span></div>
           <Quests />
+
+          <Section id="keep" kicker="💾 Take it with you" title="Keep your workbook" intro="Download everything you’ve filled in. Both files are made right here on your device, and nothing is uploaded anywhere.">
+            <div className="grid-2 keep">
+              <div className="card keep-card">
+                <h3>📄 A PDF to read, print or share</h3>
+                <p className="muted">A pretty copy of your places, notes, anchors and photos.</p>
+                <button type="button" className="btn" onClick={makePdf} disabled={pdfBusy}>
+                  {pdfBusy ? 'Making your PDF…' : 'Download as PDF'}
+                </button>
+              </div>
+              <div className="card keep-card">
+                <h3>🗂️ A backup file</h3>
+                <p className="muted">Everything, photos included, to restore on another phone or browser.</p>
+                <button type="button" className="btn btn-maps" onClick={() => exportBackup(state)}>Save a backup file</button>
+              </div>
+            </div>
+          </Section>
         </main>
 
         <footer className="footer">
@@ -81,7 +112,6 @@ export default function App() {
           <SaveStatus />
           <div className="footer-actions">
             <Versions />
-            <button type="button" className="btn ghost" onClick={() => exportBackup(state)}>Save a backup file</button>
             <button type="button" className="btn ghost" onClick={() => file.current.click()}>Restore from backup</button>
             <input ref={file} type="file" accept="application/json" hidden onChange={restore} />
           </div>
