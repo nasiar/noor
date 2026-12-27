@@ -1,5 +1,5 @@
 :root {
-  --cream: #fbf3e4;
+  --cream: #e4f1f9;
   --paper: #fffaf1;
   --ink: #2f2a24;
   --muted: #7a6a5a;
@@ -10,8 +10,8 @@
   --plum: #7b3f61;
   --navy: #2d4a6b;
   --radius: 20px;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Nunito', system-ui, sans-serif;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Lora', Georgia, serif;
   color-scheme: light;
 }
 
@@ -19,7 +19,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: radial-gradient(1200px 600px at 20% -10%, #fff4d6 0%, transparent 60%), var(--cream);
+  background: radial-gradient(1200px 600px at 20% -10%, #f6fbfe 0%, transparent 60%), var(--cream);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;

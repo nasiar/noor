@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 // Everything is saved in this browser only: words in localStorage, photos in IndexedDB.
 const KEY = 'noor:v1';
 
-const blank = () => ({ city: '', categories: {}, quests: {}, anchors: {}, whatdo: {}, survival: {}, dressing: {}, home: {} });
+const blank = () => ({ city: 'Abu Dhabi', categories: {}, quests: {}, anchors: {}, whatdo: {}, survival: {}, dressing: {}, home: {} });
 
 const load = () => {
   try {

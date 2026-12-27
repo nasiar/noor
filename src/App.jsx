@@ -46,7 +46,7 @@ export default function App() {
           <p className="dedication">For brave, smart, intellectual, creative, neurospicy beings of ceaseless beauty</p>
           <label className="city">
             <span>Which city are we making home?</span>
-            <input value={state.city} onChange={(e) => edit((d) => (d.city = e.target.value))} placeholder="e.g. Lisbon" />
+            <input value={state.city} onChange={(e) => edit((d) => (d.city = e.target.value))} placeholder="e.g. Abu Dhabi" />
           </label>
         </header>
 
