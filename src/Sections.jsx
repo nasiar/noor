@@ -236,7 +236,7 @@ export function Dressing() {
   const s = state.dressing;
   const looks = s.looks || [];
   return (
-    <Section id="dressing" kicker="👗 Look your best" title="Dress up / Dopamine dressing" intro="Wear the color. Wear the earrings. Today is the occasion.">
+    <Section id="dressing" kicker="👗 Dress up to make yourself happy" title="Dopamine dressing" intro="Let's look cute. Let's look lethal.">
       <p className="tip"><strong>Pro tip:</strong> scroll through old photos in your gallery for inspo. Which outfits made you feel most like you?</p>
       <div className="moodboard">
         {looks.map((id, i) => (
@@ -272,7 +272,7 @@ export function Home() {
   const done = DECOR.filter((d) => h[d.id]?.done).length;
   const set = (id, p) => edit((d) => (d.home[id] = { ...d.home[id], ...p }));
   return (
-    <Section id="home" kicker="🏡 Decorating your place" title="Building a home" intro="A home is built one lamp, one plant, one weird little trinket at a time.">
+    <Section id="home" kicker="🏡 Decorating your place" title="Building a home" intro="Let's build your home one lamp, one plant, one weird little trinket at a time.">
       <div className="home-progress" aria-label={`${done} of ${DECOR.length} done`}>
         <div style={{ width: `${(done / DECOR.length) * 100}%` }} />
       </div>
