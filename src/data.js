@@ -18,7 +18,7 @@ export const CATEGORIES = [
     name: 'Cafés',
     icon: '☕',
     search: 'cafes and coffee shops',
-    intro: 'For your brillliant mind, to read and write',
+    intro: 'For your brilliant mind, to read and write',
     prompts: ['Affogato? or matcha? What is the best here'],
     photoHint: 'Show me a photo of your favorite drink',
   },
