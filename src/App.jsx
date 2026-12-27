@@ -1,0 +1,88 @@
+import { useRef } from 'react';
+import BlurText from './components/rb/BlurText';
+import ClickSpark from './components/rb/ClickSpark';
+import ShinyText from './components/rb/ShinyText';
+import Category from './Category';
+import Room from './Room';
+import { Anchors, Dressing, Home, Quests, Survival, WhatDo } from './Sections';
+import { CATEGORIES, SECTIONS } from './data';
+import { exportBackup, importBackup, useNoor } from './store';
+
+const go = (id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  history.replaceState(null, '', `#${id}`);
+};
+
+export default function App() {
+  const { state, edit, replaceAll } = useNoor();
+  const file = useRef(null);
+
+  const restore = async (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      const next = await importBackup(f);
+      if (confirm('Replace everything on this device with the backup?')) replaceAll(next);
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  return (
+    <ClickSpark sparkColor={['#f2b84b', '#c8693f', '#ffe2a8']} sparkSize={9} sparkRadius={22} sparkCount={9} shape="star" duration={520}>
+      <div className="page">
+        <header className="hero" id="room">
+          <BlurText text="Noor" className="title" delay={140} animateBy="letters" direction="top" trigger="load" />
+          <p className="subtitle">
+            <ShinyText text="Finding your light in a new city" color="#8a5a3b" shineColor="#f6c768" speed={3.5} />
+          </p>
+          <p className="tagline">An interactive workbook for building a home in a new city</p>
+          <p className="dedication">For brave, smart, intellectual, creative, neurospicy beings of ceaseless beauty</p>
+          <label className="city">
+            <span>Which city are we making home?</span>
+            <input value={state.city} onChange={(e) => edit((d) => (d.city = e.target.value))} placeholder="e.g. Lisbon" />
+          </label>
+        </header>
+
+        <p className="room-hint">Click around the living room. Everything glowing opens a page of your workbook.</p>
+        <Room onGo={go} city={state.city} />
+        <p className="swipe-hint">← swipe to look around the room →</p>
+
+        <nav className="toc" aria-label="All pages">
+          {SECTIONS.map((s) => (
+            <button key={s.id} type="button" className="chip" onClick={() => go(s.id)}>{s.label}</button>
+          ))}
+        </nav>
+
+        <main>
+          <Quests />
+          <div className="divider"><span>Categories</span></div>
+          {CATEGORIES.map((c) => (
+            <Category key={c.id} cat={c} />
+          ))}
+          <div className="divider"><span>Steady ground</span></div>
+          <Anchors />
+          <WhatDo />
+          <Survival />
+          <Dressing />
+          <Home />
+        </main>
+
+        <footer className="footer">
+          <p>Made with love. Everything you write and every photo stays on this device only.</p>
+          <div className="footer-actions">
+            <button type="button" className="btn ghost" onClick={() => exportBackup(state)}>Save a backup file</button>
+            <button type="button" className="btn ghost" onClick={() => file.current.click()}>Restore from backup</button>
+            <input ref={file} type="file" accept="application/json" hidden onChange={restore} />
+          </div>
+        </footer>
+      </div>
+    </ClickSpark>
+  );
+}
