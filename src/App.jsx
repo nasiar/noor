@@ -61,7 +61,6 @@ export default function App() {
         </nav>
 
         <main>
-          <Quests />
           <div className="divider"><span>Categories</span></div>
           {CATEGORIES.map((c) => (
             <Category key={c.id} cat={c} />
@@ -72,6 +71,8 @@ export default function App() {
           <Survival />
           <Dressing />
           <Home />
+          <div className="divider"><span>Go on a quest</span></div>
+          <Quests />
         </main>
 
         <footer className="footer">

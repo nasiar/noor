@@ -168,11 +168,11 @@ export const DECOR = [
 ];
 
 export const SECTIONS = [
-  { id: 'quests', label: 'Quests' },
   ...CATEGORIES.map((c) => ({ id: c.id, label: c.name })),
   { id: 'anchors', label: 'Anchors' },
   { id: 'whatdo', label: 'What do I do?' },
   { id: 'survival', label: 'Survival mode' },
   { id: 'dressing', label: 'Dopamine dressing' },
   { id: 'home', label: 'Building a home' },
+  { id: 'quests', label: 'Quests' },
 ];
