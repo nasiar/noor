@@ -221,6 +221,13 @@ h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; margin: 
 .before-after h3 { font-size: 20px; }
 
 .footer { margin-top: 96px; text-align: center; color: var(--muted); font-size: 14px; }
+.save-status { margin: 4px 0 0; font-size: 13px; }
+.save-status.warn { color: #b5443b; font-weight: 700; }
+.versions { text-align: left; max-width: 640px; margin: 14px auto 0; flex-basis: 100%; }
+.versions-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.version-list { list-style: none; padding: 0; margin: 12px 0 0; max-height: 360px; overflow-y: auto; }
+.version-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.version-list .count { margin-left: 6px; }
 .footer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
 
 .swipe-hint { display: none; }

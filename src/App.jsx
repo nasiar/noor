@@ -4,6 +4,7 @@ import ClickSpark from './components/rb/ClickSpark';
 import ShinyText from './components/rb/ShinyText';
 import Category from './Category';
 import Room from './Room';
+import Versions, { SaveStatus } from './Versions';
 import { Anchors, Dressing, Home, Quests, Survival, WhatDo } from './Sections';
 import { CATEGORIES, SECTIONS } from './data';
 import { exportBackup, importBackup, useNoor } from './store';
@@ -28,7 +29,7 @@ export default function App() {
     if (!f) return;
     try {
       const next = await importBackup(f);
-      if (confirm('Replace everything on this device with the backup?')) replaceAll(next);
+      if (confirm('Replace everything on this device with the backup? Your current version is saved in Version history first.')) replaceAll(next, 'Before loading a backup');
     } catch (err) {
       alert(err.message);
     }
@@ -76,8 +77,10 @@ export default function App() {
         </main>
 
         <footer className="footer">
-          <p>Made with love. Everything you write and every photo stays on this device only.</p>
+          <p>Made with love. Everything you write and every photo stays on this device only. Nobody else can see it.</p>
+          <SaveStatus />
           <div className="footer-actions">
+            <Versions />
             <button type="button" className="btn ghost" onClick={() => exportBackup(state)}>Save a backup file</button>
             <button type="button" className="btn ghost" onClick={() => file.current.click()}>Restore from backup</button>
             <input ref={file} type="file" accept="application/json" hidden onChange={restore} />

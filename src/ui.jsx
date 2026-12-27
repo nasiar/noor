@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { compressImage, deletePhoto, getPhoto, putPhoto, uid } from './store';
+import { compressImage, getPhoto, putPhoto, uid } from './store';
 
 export function Section({ id, kicker, title, intro, children }) {
   return (
@@ -68,7 +68,6 @@ export function Photo({ id, onChange, hint = 'Add a photo', className = '' }) {
       const blob = await compressImage(f);
       const next = uid();
       await putPhoto(next, blob);
-      if (id) deletePhoto(id).catch(() => {});
       onChange(next);
     } catch (err) {
       alert(err.message);
@@ -78,7 +77,6 @@ export function Photo({ id, onChange, hint = 'Add a photo', className = '' }) {
   };
 
   const remove = () => {
-    if (id) deletePhoto(id).catch(() => {});
     onChange(null);
   };
 
