@@ -19,7 +19,7 @@ export const CATEGORIES = [
     icon: '☕',
     search: 'cafes and coffee shops',
     intro: 'For your brillliant mind, to read and write',
-    prompts: ['What do you order?', 'Best seat in the house?'],
+    prompts: ['Affogato? or matcha? What is the best here'],
     photoHint: 'Show me a photo of your favorite drink',
   },
   {
@@ -33,7 +33,7 @@ export const CATEGORIES = [
   },
   {
     id: 'crafts',
-    name: 'hobby classes or shows',
+    name: 'craft classes, or shows',
     icon: '🪡',
     search: 'craft workshops pottery classes and live shows',
     intro: 'Classes, hobby studios, open mics, music shows.',
