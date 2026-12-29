@@ -36,7 +36,7 @@ function PrintView({ state, photos }) {
       <h1>Noor</h1>
       <p className="pdf-sub">Finding your light in a new city</p>
       <p className="pdf-ded">For brave, smart, intellectual, creative, neurospicy beings of ceaseless beauty</p>
-      <p className="pdf-meta">{state.city ? `Home: ${state.city}` : ''} · {today}</p>
+      <p className="pdf-meta">{state.city.trim() ? `Home: ${state.city.trim()} · ` : ''}{today}</p>
     </Block>
   );
 

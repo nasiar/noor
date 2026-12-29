@@ -39,7 +39,11 @@ h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; margin: 
 .tagline { margin: 10px 0 2px; color: var(--muted); }
 .dedication { font-family: var(--serif); font-style: italic; color: var(--terracotta); margin: 2px auto 0; max-width: 40ch; }
 .city { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; font-size: 15px; color: var(--muted); }
-.city input { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 8px 16px; width: 200px; text-align: center; }
+.city input { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 10px 18px; width: min(320px, 100%); text-align: center; font-size: 16px; }
+.city.empty input { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.25); }
+.city-help { flex-basis: 100%; margin: 0; font-size: 13px; }
+.city-missing a { color: var(--terracotta); font-weight: 700; }
+#city-input { scroll-margin-top: 120px; }
 
 /* ---------- room ---------- */
 .room-hint { text-align: center; color: var(--muted); font-size: 15px; margin: 8px 0 14px; }

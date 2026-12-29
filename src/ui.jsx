@@ -105,5 +105,15 @@ export function Note({ value, onChange, placeholder = 'Notes…', rows = 3 }) {
   return <textarea className="note" rows={rows} value={value || ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
 }
 
-export const mapsUrl = (query, city) =>
-  `https://www.google.com/maps/search/${encodeURIComponent(city ? `${query} in ${city}` : `${query} near me`)}`;
+// Google Maps search for her city (or "near me", which uses the phone's location, if no city is set yet).
+export const mapsUrl = (query, city) => {
+  const place = (city || '').trim();
+  return `https://www.google.com/maps/search/${encodeURIComponent(place ? `${query} in ${place}` : `${query} near me`)}`;
+};
+
+export const NoCityHint = ({ city }) =>
+  (city || '').trim() ? null : (
+    <p className="hint city-missing">
+      Tip: <a href="#city-input">add your city at the top</a> so this searches the right place. Until then it searches near you.
+    </p>
+  );

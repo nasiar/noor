@@ -59,10 +59,21 @@ export default function App() {
           </p>
           <p className="tagline">An interactive workbook for building a home in a new city</p>
           <p className="dedication">For brave, smart, intellectual, creative, neurospicy beings of ceaseless beauty</p>
-          <label className="city">
-            <span>Which city are we making home?</span>
-            <input value={state.city} onChange={(e) => edit((d) => (d.city = e.target.value))} placeholder="e.g. Abu Dhabi" />
-          </label>
+          <div className={`city ${state.city.trim() ? '' : 'empty'}`}>
+            <label htmlFor="city-input">Which city are we making home?</label>
+            <input
+              id="city-input"
+              value={state.city}
+              onChange={(e) => edit((d) => (d.city = e.target.value))}
+              placeholder="Type your city, e.g. Lisbon, Portugal"
+              autoComplete="address-level2"
+            />
+            <p className="city-help">
+              {state.city.trim()
+                ? `Every “Search Google Maps” button now looks in ${state.city.trim()}.`
+                : 'All the Google Maps buttons will search here. Adding the country helps.'}
+            </p>
+          </div>
         </header>
 
         <p className="room-hint">Click around the living room. Everything glowing opens a page of your workbook.</p>

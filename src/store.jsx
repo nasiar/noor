@@ -16,7 +16,7 @@ const KEY = 'noor:v1';
 const MAX_VERSIONS = 60;
 const SNAPSHOT_AFTER_MS = 20_000; // take a version 20s after she stops typing
 
-const blank = () => ({ city: 'Abu Dhabi', categories: {}, quests: {}, anchors: {}, whatdo: {}, survival: {}, dressing: {}, home: {} });
+const blank = () => ({ city: '', categories: {}, quests: {}, anchors: {}, whatdo: {}, survival: {}, dressing: {}, home: {} });
 
 const readLocal = () => {
   try {

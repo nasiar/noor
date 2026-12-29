@@ -468,7 +468,7 @@ export default function Room({ onGo, city }) {
           <g transform="translate(1250 300)" pointerEvents="none">
             <rect x="-66" y="-22" width="132" height="44" rx="8" fill="#fffaf1" stroke="#e0b26a" strokeWidth="2" />
             <text y="6" textAnchor="middle" className="city-sign">
-              {city ? `home: ${city}`.slice(0, 18) : 'home, sweet home'}
+              {city.trim() ? `home: ${city.trim().split(',')[0]}`.slice(0, 18) : 'home, sweet home'}
             </text>
           </g>
         </svg>

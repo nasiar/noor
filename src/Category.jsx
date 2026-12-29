@@ -2,7 +2,7 @@ import { useState } from 'react';
 import SpotlightCard from './components/rb/SpotlightCard';
 import { MAX_FINAL, RATING_BAR } from './data';
 import { getCat, uid, useNoor } from './store';
-import { Note, Photo, Section, Stars, mapsUrl } from './ui';
+import { NoCityHint, Note, Photo, Section, Stars, mapsUrl } from './ui';
 
 function AddForm({ onAdd }) {
   const [name, setName] = useState('');
@@ -152,8 +152,9 @@ export default function Category({ cat }) {
         <div className="card explore-card">
           <h3>Let’s explore these today…</h3>
           <a className="btn btn-maps" href={mapsUrl(cat.search, state.city)} target="_blank" rel="noreferrer">
-            Search Google Maps{state.city ? ` in ${state.city}` : ' nearby'} ↗
+            Search Google Maps{state.city.trim() ? ` in ${state.city.trim()}` : ' near you'} ↗
           </a>
+          <NoCityHint city={state.city} />
           <p className="hint">Only keep places rated ★{RATING_BAR}+. Use the Rating filter in Maps, or just eyeball it.</p>
           <AddForm onAdd={(p) => mutate((c) => c.explore.unshift(p))} />
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import SpotlightCard from './components/rb/SpotlightCard';
 import { ANCHORS, CATEGORIES, DECOR, ESSENTIAL_SUGGESTIONS, QUESTS, TRANSPORT, WHAT_DO } from './data';
 import { getCat, uid, useNoor } from './store';
-import { Note, Photo, Section, mapsUrl } from './ui';
+import { NoCityHint, Note, Photo, Section, mapsUrl } from './ui';
 
 const catById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -183,7 +183,8 @@ export function Survival() {
           <h3>🛒 Where do I get my groceries?</h3>
           <input className="field" value={s.grocery || ''} onChange={(e) => set({ grocery: e.target.value })} placeholder="My grocery store" />
           <Note value={s.groceryNote} onChange={(v) => set({ groceryNote: v })} placeholder="Hours, what's good there, the backup store…" rows={2} />
-          <a className="btn btn-maps" href={mapsUrl('grocery stores', state.city)} target="_blank" rel="noreferrer">Find groceries on Maps ↗</a>
+          <a className="btn btn-maps" href={mapsUrl('grocery stores', state.city)} target="_blank" rel="noreferrer">Find groceries{state.city.trim() ? ` in ${state.city.trim()}` : ' near you'} ↗</a>
+          <NoCityHint city={state.city} />
         </div>
 
         <div className="card survival-card">
