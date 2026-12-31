@@ -20,7 +20,7 @@ A sunlit living room where every object opens a page:
 | The window | Building a home |
 | *Survival mode* button | Survival mode |
 
-Everything she writes and every photo is saved **in her browser only** (localStorage + IndexedDB).
+Everything you write and every photo is saved **in your own browser only** (localStorage + IndexedDB).
 The footer has *Save a backup file* / *Restore* to move between devices.
 
 ## Edit the words
